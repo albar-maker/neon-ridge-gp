@@ -1,0 +1,72 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0c14; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #eef2ff; }
+#stage { position: fixed; inset: 0; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hidden { display: none !important; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; font-weight: 700; text-shadow: 0 2px 6px rgba(0,0,0,.7); }
+#hud-top-left { position: absolute; top: 14px; left: 16px; }
+#hud-pos { font-size: 44px; line-height: 1; color: #ffd23f; }
+#hud-pos span { font-size: 22px; color: #fff; }
+#hud-lap { font-size: 24px; margin-top: 4px; }
+#hud-mode { font-size: 13px; letter-spacing: 2px; color: #9fd8ff; }
+#hud-top-center { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); text-align: center; }
+#hud-time { font-size: 30px; font-variant-numeric: tabular-nums; }
+#hud-best { font-size: 14px; color: #9fd8ff; font-variant-numeric: tabular-nums; }
+#hud-top-right { position: absolute; top: 14px; right: 16px; text-align: right; font-size: 20px; }
+#hud-coins { color: #ffd23f; }
+#hud-item { font-size: 15px; color: #fff; margin-top: 4px; }
+#hud-bottom-left { position: absolute; left: 16px; bottom: 14px; }
+#minimap { background: rgba(8,10,20,.72); border: 2px solid rgba(255,255,255,.35); border-radius: 10px; }
+#hud-track { font-size: 13px; letter-spacing: 2px; margin-top: 4px; color: #cfe6ff; }
+#hud-bottom-right { position: absolute; right: 16px; bottom: 14px; text-align: right; }
+#hud-speed-n { font-size: 52px; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+#hud-speed-u { font-size: 15px; margin-left: 6px; color: #9fd8ff; }
+#hud-boost { width: 190px; height: 16px; margin-top: 6px; margin-left: auto; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.4); border-radius: 8px; position: relative; overflow: hidden; }
+#hud-boost-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #00e5ff, #ff9f1c); transition: width .12s linear; }
+#hud-boost span { position: absolute; inset: 0; font-size: 10px; letter-spacing: 3px; text-align: center; line-height: 15px; color: #fff; }
+#hud-center { position: absolute; top: 34%; left: 50%; transform: translateX(-50%); text-align: center; }
+#hud-count { font-size: 110px; color: #ffd23f; line-height: 1; }
+#hud-msg { font-size: 30px; color: #fff; margin-top: 6px; }
+#hud-standings { position: absolute; top: 150px; right: 16px; font-size: 14px; line-height: 1.7; text-align: right; background: rgba(8,10,20,.55); padding: 8px 12px; border-radius: 8px; font-variant-numeric: tabular-nums; }
+#hud-standings .me { color: #ffd23f; }
+
+/* ---------- Screens ---------- */
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 14px; background: linear-gradient(180deg, rgba(6,8,18,.88), rgba(10,14,34,.82)); padding: 20px; overflow-y: auto; }
+.logo { margin: 0; font-size: 64px; letter-spacing: 4px; font-style: italic; color: #fff; text-shadow: 0 0 24px #ff2e88, 0 4px 0 #12041f; }
+.logo span { color: #ffd23f; text-shadow: 0 0 24px #ff9f1c, 0 4px 0 #12041f; }
+.logo.small { font-size: 44px; }
+.tagline { margin: 0; font-size: 17px; color: #bcd3ff; }
+.menu-cols { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.panel { background: rgba(16,22,48,.92); border: 2px solid rgba(255,255,255,.16); border-radius: 14px; padding: 14px 16px; width: 300px; }
+.panel h2 { margin: 0 0 10px; font-size: 15px; letter-spacing: 2px; color: #9fd8ff; }
+.opt-list { display: flex; flex-direction: column; gap: 8px; }
+.opt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left; background: rgba(255,255,255,.06); color: #eef2ff; border: 2px solid transparent; border-radius: 10px; padding: 9px 12px; cursor: pointer; font: inherit; }
+.opt:hover { background: rgba(255,255,255,.12); }
+.opt.sel { border-color: #ffd23f; background: rgba(255,210,63,.14); }
+.opt b { font-size: 16px; }
+.opt small { color: #bcd3ff; font-size: 12.5px; line-height: 1.35; }
+.opt .swatch { width: 26px; height: 14px; border-radius: 4px; border: 1px solid rgba(255,255,255,.5); }
+.opt .bars { font-size: 11px; letter-spacing: 1px; color: #ffd23f; }
+.menu-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.big-btn { font: inherit; font-weight: 800; font-size: 19px; letter-spacing: 1px; color: #10131f; background: linear-gradient(180deg, #ffe066, #ffb703); border: none; border-radius: 12px; padding: 14px 26px; cursor: pointer; box-shadow: 0 4px 0 #8a5a00, 0 8px 18px rgba(0,0,0,.45); }
+.big-btn:hover { filter: brightness(1.07); }
+.big-btn.alt { background: linear-gradient(180deg, #7dd3fc, #38bdf8); box-shadow: 0 4px 0 #075985, 0 8px 18px rgba(0,0,0,.45); color: #082f49; }
+.menu-foot { margin: 0; font-size: 13.5px; color: #9fb4d8; }
+.howto-panel { width: 640px; max-width: 92vw; font-size: 15px; line-height: 1.55; }
+.howto-panel p { margin: 8px 0; }
+.c-turbo { color: #38e1ff; } .c-shield { color: #7CFC9A; } .c-oil { color: #c084fc; }
+.results-panel { width: 560px; max-width: 92vw; }
+#results-table { width: 100%; border-collapse: collapse; font-size: 16px; }
+#results-table td { padding: 7px 8px; border-bottom: 1px solid rgba(255,255,255,.12); font-variant-numeric: tabular-nums; }
+#results-table tr.me td { color: #ffd23f; font-weight: 800; }
+#results-stats { margin-top: 12px; font-size: 14.5px; line-height: 1.7; color: #bcd3ff; }
+#results-stats b { color: #fff; }
+.upg { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(255,255,255,.06); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+.upg b { font-size: 16px; }
+.upg small { display: block; color: #bcd3ff; font-size: 12.5px; margin-top: 3px; }
+.upg button { font: inherit; font-weight: 800; background: #ffd23f; border: none; border-radius: 8px; padding: 9px 14px; cursor: pointer; white-space: nowrap; }
+.upg button:disabled { background: #555; color: #bbb; cursor: default; }
+.upg .lvl { color: #ffd23f; letter-spacing: 2px; }

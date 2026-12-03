@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Ridge GP — Top-Down Arcade Racer</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800" aria-label="Neon Ridge GP: a top-down arcade racing game. Steer with arrow keys or WASD, Space uses your item, Shift fires nitro."></canvas>
+  <div id="hud" class="hidden">
+    <div id="hud-top-left">
+      <div id="hud-pos">P1<span>/6</span></div>
+      <div id="hud-lap">LAP 1/3</div>
+      <div id="hud-mode">GRAND PRIX</div>
+    </div>
+    <div id="hud-top-center"><div id="hud-time">0:00.000</div><div id="hud-best">BEST --:--.---</div></div>
+    <div id="hud-top-right">
+      <div id="hud-coins">🪙 <span id="hud-coins-n">0</span></div>
+      <div id="hud-item">ITEM: <span id="hud-item-n">—</span></div>
+    </div>
+    <div id="hud-bottom-left"><canvas id="minimap" width="220" height="150"></canvas><div id="hud-track">NEON RIDGE</div></div>
+    <div id="hud-bottom-right">
+      <div id="hud-speed"><span id="hud-speed-n">0</span><span id="hud-speed-u">km/h</span></div>
+      <div id="hud-boost"><div id="hud-boost-fill"></div><span>NITRO</span></div>
+    </div>
+    <div id="hud-center"><div id="hud-count">3</div><div id="hud-msg"></div></div>
+    <div id="hud-standings"></div>
+  </div>
+  <div id="menu" class="screen">
+    <h1 class="logo">NEON RIDGE <span>GP</span></h1>
+    <p class="tagline">Six cars. Three wild tracks. One champion.</p>
+    <div class="menu-cols">
+      <div class="panel" id="panel-mode">
+        <h2>1 · MODE</h2>
+        <div class="opt-list" id="mode-list"></div>
+      </div>
+      <div class="panel" id="panel-track">
+        <h2>2 · TRACK</h2>
+        <div class="opt-list" id="track-list"></div>
+      </div>
+      <div class="panel" id="panel-car">
+        <h2>3 · CAR</h2>
+        <div class="opt-list" id="car-list"></div>
+      </div>
+    </div>
+    <div class="menu-actions">
+      <button id="btn-race" class="big-btn">🏁 START RACE</button>
+      <button id="btn-garage" class="big-btn alt">🔧 GARAGE</button>
+      <button id="btn-how" class="big-btn alt">❓ HOW TO PLAY</button>
+    </div>
+    <p class="menu-foot">Coins: <b id="menu-coins">0</b> · Best laps saved on this machine · M mute · P pause · R restart</p>
+  </div>
+  <div id="garage" class="screen hidden">
+    <h1 class="logo small">GARAGE</h1>
+    <p class="tagline">Spend coins on upgrades. They apply to every car you drive.</p>
+    <div class="menu-cols" id="garage-list"></div>
+    <p class="menu-foot">Coins: <b id="garage-coins">0</b> — earn coins by racing and collecting them on track.</p>
+    <div class="menu-actions"><button id="btn-garage-back" class="big-btn">← BACK TO MENU</button></div>
+  </div>
+  <div id="howto" class="screen hidden">
+    <h1 class="logo small">HOW TO PLAY</h1>
+    <div class="panel howto-panel">
+      <p><b>Drive:</b> ↑ / W accelerate · ↓ / S brake &amp; reverse · ← → / A D steer · <b>Space</b> use item · <b>Shift</b> nitro (needs Nitro upgrade) · <b>P</b> pause · <b>R</b> restart · <b>M</b> mute</p>
+      <p><b>Win:</b> finish 3 laps first in Grand Prix, survive Elimination (last car each lap is out), or set the fastest time in Time Trial.</p>
+      <p><b>Items:</b> drive over glowing pads — <b class="c-turbo">TURBO</b> boosts you, <b class="c-shield">SHIELD</b> blocks one hit, <b class="c-oil">OIL</b> drops a slick behind you. Watch out for oil and cones on the road.</p>
+      <p><b>Coins:</b> gold coins sit on the racing line. Collect them, then spend them in the Garage on Engine, Grip and Nitro upgrades.</p>
+      <p><b>Tips:</b> brake early into hairpins, cut the apex, and keep off the grass — it is slow. Rain on Ember Volcano makes every car slide.</p>
+    </div>
+    <div class="menu-actions"><button id="btn-how-back" class="big-btn">← BACK TO MENU</button></div>
+  </div>
+  <div id="results" class="screen hidden">
+    <h1 class="logo small" id="results-title">🏆 RACE COMPLETE</h1>
+    <p class="tagline" id="results-sub"></p>
+    <div class="panel results-panel">
+      <table id="results-table"></table>
+      <div id="results-stats"></div>
+    </div>
+    <div class="menu-actions">
+      <button id="btn-again" class="big-btn">↻ RACE AGAIN</button>
+      <button id="btn-next-track" class="big-btn alt">NEXT TRACK →</button>
+      <button id="btn-results-menu" class="big-btn alt">MENU</button>
+    </div>
+  </div>
+  <div id="pause" class="screen hidden">
+    <h1 class="logo small">PAUSED</h1>
+    <p class="tagline">Take a breath. The engines are cooling.</p>
+    <div class="menu-actions">
+      <button id="btn-resume" class="big-btn">▶ RESUME</button>
+      <button id="btn-quit" class="big-btn alt">QUIT TO MENU</button>
+    </div>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
